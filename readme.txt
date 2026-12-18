@@ -1,6 +1,6 @@
-=== Navexa AgeCheck for WooCommerce ===
+=== Age Verification for WooCommerce Checkout – Navexa AgeCheck ===
 Contributors: navexa
-Tags: age verification, age check, woocommerce, checkout, id verification
+Tags: age verification, age gate, woocommerce, id verification, checkout
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -9,7 +9,7 @@ Stable tag: 1.1.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Age verification for age-restricted WooCommerce orders shipping to US addresses, powered by Navexa AgeCheck.
+Age verification at WooCommerce checkout: a date of birth data check or an ID and selfie check before age-restricted orders to US addresses ship.
 
 == Description ==
 

@@ -61,6 +61,8 @@ cleanup() {
 trap cleanup EXIT
 mkdir "$tmp/dist"
 cp "$zip" "$tmp/dist/$name"
+# WP_MEMORY_LIMIT: WP-CLI 3.0 (wordpress:cli images since 2026-12-17) no longer
+# lifts the CLI memory limit, and WooCommerce alone peaks near its 128M.
 # shellcheck disable=SC2016 # JavaScript, not shell.
 node -e '
 const [wc, php, port, file] = process.argv.slice(1)
@@ -71,6 +73,7 @@ require("node:fs").writeFileSync(file, JSON.stringify({
 	testsEnvironment: false,
 	plugins: [`https://downloads.wordpress.org/plugin/woocommerce.${wc}.zip`, "https://downloads.wordpress.org/plugin/plugin-check.latest-stable.zip"],
 	mappings: { "wp-content/navexa-dist": "./dist" },
+	config: { WP_MEMORY_LIMIT: "512M" },
 }, null, "\t") + "\n")
 ' "$wc" "$php" "$port" "$tmp/.wp-env.json"
 
